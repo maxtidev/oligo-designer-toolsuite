@@ -14,7 +14,7 @@ name = "oligo-designer-toolsuite"
 dynamic = ["version"]
 description = "Oligo Designer Toolsuite: lightweight development of custom oligo design pipelines"
 readme = { file = "README.md", content-type = "text/markdown" }
-requires-python = ">=3.10,<3.13"
+requires-python = ">=3.10"
 license = { file = "LICENSE" }
 authors = [
   { name = "Lisa Barros de Andrade e Sousa", email = "lisa.barros.andrade.sousa@gmail.com" },
