@@ -195,7 +195,7 @@ class DynamicProgrammingOligoSelection(BaseOligoSelection):
             return []
 
         def reconstruct_result(k: int) -> list[int]:
-            # reconstruct nodes in O(klogn+n)
+            # reconstruct nodes in O(klogn)
             nodes = []
 
             i = n - 1
@@ -286,7 +286,7 @@ class DynamicProgrammingOligoSelection(BaseOligoSelection):
             return []
 
         def reconstruct_result(k: int) -> list[int]:
-            # reconstruct nodes in O(klogn+n)
+            # reconstruct nodes in O(klogn)
             nodes = []
 
             i = n - 1
