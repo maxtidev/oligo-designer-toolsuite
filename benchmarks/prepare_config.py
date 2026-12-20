@@ -92,7 +92,7 @@ def main() -> None:
     else:
         config = overwrite_plain(config, n_jobs, file_regions, data_path)
 
-    with open(f"benchmarks/configs/{pipeline}_{n_regions}x{n_jobs}.yaml", "+w") as handle:
+    with open(f"benchmark_config_{pipeline}_{n_regions}x{n_jobs}.yaml", "+w") as handle:
         yaml.safe_dump(config, handle)
 
 
