@@ -102,10 +102,17 @@ class DynamicProgrammingOligoSelection(BaseOligoSelection):
 
         skip_indices = set()  # set of indices already used in an oligoset
         oligosets = []
+        oligoset_size = None
         for set_idx in range(n_sets):
             # Calculate optimal set for remaining oligos
             nodes = self._get_oligo_set_for_subset(start_points, end_points, scores, skip_indices)
             if not nodes:
+                break
+
+            # Only select oligosets of the largest found size
+            if oligoset_size is None:
+                oligoset_size = len(nodes)
+            elif len(nodes) != oligoset_size:
                 break
 
             skip_indices.update(self._select_nodes_to_skip(nodes, scores))
