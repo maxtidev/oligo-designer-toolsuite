@@ -22,6 +22,10 @@ def parse() -> dict[str, Any]:
         "--data_path",
         type=str,
     )
+    parser.add_argument(
+        "--branch",
+        type=str,
+    )
     args = parser.parse_args()
     return vars(args)
 
@@ -66,7 +70,17 @@ def overwrite_plain(config: Any, n_jobs: int, file_regions: str | None, data_pat
         paths = [f"{data_path}/" + path for path in paths]
         config[file_reference] = paths
 
+    # overwrite codebook for CycleHCR pipeline
+    if "file_codebook" in config:
+        config["file_codebook"] = None
+
     return config
+
+
+def should_be_skipped(
+    branch: str, pipeline: str, n_jobs: int, file_regions: str | None
+) -> bool:
+    return branch in ("bachelor-thesis", "set-selection-dp") and n_jobs > 1
 
 
 def main() -> None:
@@ -76,6 +90,7 @@ def main() -> None:
     n_jobs = args["n_jobs"]
     n_regions = args["n_regions"]
     data_path = args["data_path"]
+    branch = args["branch"]
 
     if n_regions == 1666:
         # None uses all, which is 1666 in the source file
@@ -89,8 +104,12 @@ def main() -> None:
 
     if "schema_version" in config:
         config = overwrite_pydantic(config, n_jobs, file_regions, data_path)
+        if should_be_skipped(branch, pipeline, n_jobs, file_regions):
+            del config["general"]["dir_output"]
     else:
         config = overwrite_plain(config, n_jobs, file_regions, data_path)
+        if should_be_skipped(branch, pipeline, n_jobs, file_regions):
+            del config["dir_output"]
 
     with open(f"benchmark_config_{pipeline}_{n_regions}x{n_jobs}.yaml", "+w") as handle:
         yaml.safe_dump(config, handle)
